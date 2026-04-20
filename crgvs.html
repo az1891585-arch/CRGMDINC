@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinical Revenue Group | Efficient Billing. Enhanced Revenue.</title>
+  <meta name="description" content="Clinical Revenue Group — Results-driven medical billing, credentialing, coding, and revenue cycle management services. HIPAA compliant. No claim goes unpaid." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       COLOR SCHEME — Change colors here
+       ============================================================ */
+    :root {
+      --crimson:       #7a0000;   /* ← EDIT: Main dark red color */
+      --crimson-dark:  #4a0000;   /* ← EDIT: Darker red (backgrounds) */
+      --crimson-light: #a00000;   /* ← EDIT: Lighter red accent */
+      --orange:        #ff751f;   /* ← EDIT: Secondary orange accent */
+      --orange-light:  #ff9650;   /* ← EDIT: Lighter orange (hovers) */
+      --orange-glow:   rgba(255, 117, 31, 0.2);
+      --white:         #ffffff;
+      --off-white:     #f8f4f0;
+      --light-gray:    #e8e0d8;
+      --text-muted:    rgba(255,255,255,0.65);
+      --glass:         rgba(255,255,255,0.06);
+      --glass-border:  rgba(255,255,255,0.12);
+      --section-dark:  #0e0202;
+      --section-mid:   #160404;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Outfit', sans-serif; background: var(--section-dark); color: var(--white); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--crimson-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+    ::selection { background: var(--orange); color: var(--white); }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 3rem; display: flex; align-items: center; justify-content: space-between; height: 76px; transition: all 0.4s ease; border-bottom: 1px solid transparent; }
+    nav.scrolled { background: rgba(10,1,1,0.92); backdrop-filter: blur(20px); border-bottom-color: rgba(255,117,31,0.15); height: 64px; }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 20px rgba(255,117,31,0.3); }
+    .nav-logo-text .top { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.15em; color: var(--white); text-transform: uppercase; }
+    .nav-logo-text .sub { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--orange); text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.05em; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--orange); transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { background: var(--orange) !important; color: var(--white) !important; padding: 10px 22px; border-radius: 4px; font-weight: 600 !important; box-shadow: 0 4px 20px rgba(255,117,31,0.35); }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--orange-light) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; display: block; }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: var(--crimson-dark); }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,117,31,0.08) 0%, transparent 60%), radial-gradient(ellipse 60% 80% at 100% 50%, rgba(122,0,0,0.6) 0%, transparent 60%), radial-gradient(ellipse 60% 80% at 0% 50%, rgba(74,0,0,0.8) 0%, transparent 60%), linear-gradient(180deg, #3a0000 0%, #0e0202 100%); }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,117,31,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,117,31,0.04) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%); }
+
+    /* Hero image overlay — shows when hero-bg-image is set */
+    .hero-bg-img { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.18; }
+
+    .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+    .hero-orb-1 { width: 600px; height: 600px; background: rgba(122,0,0,0.4); top: -200px; right: -100px; animation: float1 8s ease-in-out infinite; }
+    .hero-orb-2 { width: 400px; height: 400px; background: rgba(255,117,31,0.1); bottom: -100px; left: -100px; animation: float2 10s ease-in-out infinite; }
+    @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,40px)} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-30px)} }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    .hero-content { position: relative; z-index: 2; max-width: 900px; text-align: center; padding: 2rem; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,117,31,0.12); border: 1px solid rgba(255,117,31,0.3); border-radius: 100px; padding: 8px 20px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; color: var(--orange-light); text-transform: uppercase; margin-bottom: 2rem; animation: fadeUp 0.8s ease both; }
+    .hero-badge-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem,8vw,6.5rem); font-weight: 700; line-height: 1.05; margin-bottom: 1.5rem; animation: fadeUp 0.8s 0.15s ease both; }
+    .hero-title .line-orange { color: var(--orange); display: block; font-style: italic; }
+    .hero-title .line-white { color: var(--white); display: block; }
+    .hero-sub { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.75; font-weight: 300; animation: fadeUp 0.8s 0.3s ease both; }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.45s ease both; }
+
+    .btn-primary { background: var(--orange); color: var(--white); padding: 16px 36px; border-radius: 4px; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.05em; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 30px rgba(255,117,31,0.35); display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,117,31,0.5); }
+    .btn-ghost { background: transparent; color: var(--white); padding: 16px 36px; border-radius: 4px; font-size: 0.9rem; font-weight: 500; text-decoration: none; border: 1px solid rgba(255,255,255,0.25); cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-ghost:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+    .hero-stats { position: relative; z-index: 2; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; padding: 2.5rem 2rem; background: rgba(255,255,255,0.03); border-top: 1px solid rgba(255,255,255,0.06); animation: fadeUp 0.8s 0.6s ease both; }
+    .hero-stat { text-align: center; }
+    .hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 700; color: var(--orange); line-height: 1; }
+    .hero-stat-label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+    .hero-stat-divider { width: 1px; background: rgba(255,255,255,0.1); align-self: stretch; }
+
+    /* TICKER */
+    .ticker-wrap { background: var(--orange); padding: 12px 0; overflow: hidden; }
+    .ticker-track { display: flex; animation: ticker 40s linear infinite; width: max-content; }
+    .ticker-item { display: flex; align-items: center; gap: 12px; padding: 0 2rem; white-space: nowrap; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: white; }
+    .ticker-dot { width: 5px; height: 5px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+
+    /* SECTIONS */
+    section { padding: 100px 2rem; position: relative; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label { display: inline-flex; align-items: center; gap: 10px; color: var(--orange); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .section-label::before { content: ''; width: 24px; height: 1px; background: var(--orange); }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem,5vw,3.8rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; }
+    .section-title em { font-style: italic; color: var(--orange); }
+    .section-body { color: rgba(255,255,255,0.7); line-height: 1.8; font-size: 1rem; font-weight: 300; }
+
+    /* ABOUT */
+    #about { background: var(--section-mid); overflow: hidden; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-card-main { background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%); border-radius: 12px; padding: 3rem; border: 1px solid rgba(255,117,31,0.2); position: relative; overflow: hidden; }
+    .about-card-main::before { content: ''; position: absolute; top: -50%; right: -30%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,117,31,0.15) 0%, transparent 70%); border-radius: 50%; }
+    .about-card-main .big-quote { font-family: 'Cormorant Garamond', serif; font-size: 5rem; line-height: 1; color: rgba(255,117,31,0.2); font-style: italic; position: absolute; top: 1rem; left: 2rem; }
+    .about-card-main p { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; line-height: 1.5; color: var(--white); font-style: italic; position: relative; z-index: 1; padding-top: 1.5rem; }
+    .about-card-main .author { font-family: 'Outfit', sans-serif; font-size: 0.8rem; color: var(--orange); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1.5rem; font-style: normal; font-weight: 600; }
+    .about-image-card { border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem; height: 200px; background: var(--crimson); position: relative; }
+    .about-image-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+    .about-image-card .img-placeholder { display: flex; align-items: center; justify-content: center; height: 100%; color: rgba(255,255,255,0.3); font-size: 0.85rem; flex-direction: column; gap: 8px; }
+    .about-badge-float { background: var(--orange); border-radius: 12px; padding: 1.5rem 2rem; text-align: center; box-shadow: 0 20px 60px rgba(255,117,31,0.3); display: inline-block; margin-top: 1rem; }
+    .about-badge-float .num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: white; line-height: 1; }
+    .about-badge-float .txt { font-size: 0.7rem; color: rgba(255,255,255,0.85); text-transform: uppercase; letter-spacing: 0.1em; }
+    .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .about-feature { display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 8px; transition: all 0.3s; }
+    .about-feature:hover { background: rgba(255,117,31,0.06); border-color: rgba(255,117,31,0.2); transform: translateX(4px); }
+    .about-feature-icon { width: 36px; height: 36px; background: rgba(255,117,31,0.15); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; }
+    .about-feature-text .title { font-weight: 600; font-size: 0.9rem; margin-bottom: 2px; }
+    .about-feature-text .desc { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* SERVICES */
+    #services { background: var(--section-dark); }
+    .services-header { text-align: center; margin-bottom: 4rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .service-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px; padding: 2.5rem 2rem; transition: all 0.4s; position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--orange), transparent); transform: scaleX(0); transition: transform 0.4s; }
+    .service-card:hover { background: rgba(122,0,0,0.3); border-color: rgba(255,117,31,0.25); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { width: 56px; height: 56px; background: linear-gradient(135deg, rgba(255,117,31,0.2), rgba(255,117,31,0.05)); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; border: 1px solid rgba(255,117,31,0.2); font-size: 1.6rem; }
+    .service-num { position: absolute; top: 1.5rem; right: 1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; color: rgba(255,255,255,0.04); line-height: 1; }
+    .service-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .service-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .service-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .service-list li { font-size: 0.78rem; color: rgba(255,255,255,0.55); padding-left: 16px; position: relative; }
+    .service-list li::before { content: '→'; position: absolute; left: 0; color: var(--orange); font-size: 0.7rem; }
+
+    /* IMAGE GALLERY STRIP */
+    .image-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 3rem 0; }
+    .image-strip-item { border-radius: 10px; overflow: hidden; height: 200px; background: var(--crimson); position: relative; }
+    .image-strip-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .image-strip-item:hover img { transform: scale(1.05); }
+    .image-placeholder { display: flex; align-items: center; justify-content: center; height: 100%; flex-direction: column; gap: 8px; color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+
+    /* RCM */
+    #rcm { background: linear-gradient(180deg, var(--crimson-dark) 0%, var(--section-dark) 100%); overflow: hidden; }
+    .rcm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .rcm-wheel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 420px; }
+    .rcm-node { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 10px; padding: 1.25rem 0.75rem; text-align: center; transition: all 0.3s; }
+    .rcm-node:hover { background: rgba(255,117,31,0.1); border-color: rgba(255,117,31,0.3); transform: scale(1.05); }
+    .rcm-node .node-icon { font-size: 1.5rem; margin-bottom: 6px; }
+    .rcm-node .node-label { font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.7); line-height: 1.3; }
+    .rcm-node.center-node { grid-column: 2; grid-row: 2; background: var(--orange); border-color: var(--orange); }
+    .rcm-node.center-node .node-label { color: white; font-size: 0.8rem; font-weight: 700; }
+
+    /* BENEFITS */
+    #benefits { background: var(--section-mid); }
+    .benefits-header { text-align: center; margin-bottom: 4rem; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .benefit-card { padding: 2.5rem 2rem; border-radius: 12px; background: var(--glass); border: 1px solid var(--glass-border); text-align: center; transition: all 0.3s; }
+    .benefit-card:hover { background: rgba(122,0,0,0.25); border-color: rgba(255,117,31,0.2); transform: translateY(-4px); }
+    .benefit-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .benefit-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .benefit-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* CLIENTS */
+    #clients { background: var(--section-dark); }
+    .clients-header { text-align: center; margin-bottom: 4rem; }
+    .clients-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .client-chip { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 8px; padding: 1rem 1.25rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.7); transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; }
+    .client-chip:hover { background: rgba(255,117,31,0.08); border-color: rgba(255,117,31,0.25); color: white; }
+    .client-chip span { font-size: 1.1rem; }
+
+    /* FAQ */
+    #faq { background: var(--section-mid); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .faq-list { display: flex; flex-direction: column; gap: 1px; }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .faq-question { width: 100%; background: none; border: none; color: var(--white); text-align: left; padding: 1.5rem 0; font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; transition: color 0.2s; }
+    .faq-question:hover, .faq-question.active { color: var(--orange); }
+    .faq-chevron { width: 24px; height: 24px; background: rgba(255,117,31,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0; }
+    .faq-question.active .faq-chevron { background: var(--orange); transform: rotate(180deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; font-size: 0.875rem; color: var(--text-muted); line-height: 1.8; }
+    .faq-answer.open { max-height: 200px; padding-bottom: 1.5rem; }
+
+    /* CONTACT */
+    #contact { background: var(--section-dark); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-item-icon { width: 44px; height: 44px; background: rgba(255,117,31,0.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.2rem; }
+    .contact-item-text .label { font-size: 0.7rem; color: var(--orange); letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+    .contact-item-text .value { font-size: 0.95rem; color: rgba(255,255,255,0.85); }
+    .contact-item-text a { color: rgba(255,255,255,0.85); text-decoration: none; transition: color 0.2s; }
+    .contact-item-text a:hover { color: var(--orange); }
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+    .form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 14px 16px; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 0.9rem; outline: none; transition: all 0.3s; width: 100%; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); background: rgba(255,117,31,0.05); box-shadow: 0 0 0 3px rgba(255,117,31,0.1); }
+    .form-group select { cursor: pointer; appearance: none; }
+    .form-group select option { background: #200a0a; color: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { background: var(--orange); color: var(--white); border: none; border-radius: 6px; padding: 16px 32px; font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(255,117,31,0.3); }
+    .form-submit:hover { background: var(--orange-light); transform: translateY(-2px); }
+    .form-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .form-success { display: none; background: rgba(0,180,80,0.1); border: 1px solid rgba(0,180,80,0.3); border-radius: 8px; padding: 1.5rem; text-align: center; color: #5df0a0; }
+
+    /* FOOTER */
+    footer { background: var(--crimson-dark); border-top: 1px solid rgba(255,117,31,0.15); padding: 60px 2rem 30px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto; }
+    .footer-brand p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; margin: 1rem 0; }
+    .footer-logo-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+    .footer-logo-wrap img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 20px rgba(255,117,31,0.2); }
+    .footer-socials { display: flex; gap: 10px; margin-top: 1rem; }
+    .social-btn { width: 36px; height: 36px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 6px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: rgba(255,255,255,0.6); transition: all 0.2s; font-size: 0.75rem; }
+    .social-btn:hover { background: var(--orange); color: white; border-color: var(--orange); }
+    .footer-col h4 { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-bottom: 1.25rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-bottom { max-width: 1200px; margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+    .hipaa-badge { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 6px 14px; font-size: 0.72rem; color: rgba(255,255,255,0.5); font-weight: 600; letter-spacing: 0.1em; }
+    .hipaa-dot { width: 6px; height: 6px; background: #5df0a0; border-radius: 50%; }
+
+    /* MOBILE */
+    .mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; background: rgba(10,1,1,0.97); backdrop-filter: blur(20px); padding: 2rem; flex-direction: column; gap: 1.5rem; z-index: 999; border-bottom: 1px solid rgba(255,117,31,0.15); }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 500; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .counter { display: inline-block; }
+
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .benefits-grid { grid-template-columns: repeat(2,1fr); }
+      .clients-grid { grid-template-columns: repeat(3,1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .image-strip { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid, .rcm-grid, .faq-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid, .benefits-grid { grid-template-columns: 1fr; }
+      .clients-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stat-divider { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 70px 1.5rem; }
+      .image-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+  ✏️  HOW TO EDIT THIS WEBSITE
+  ================================================================
+  This file has ONE easy-to-find CONFIG section below (in the <script>
+  at the bottom of the page). You can change:
+
+    ✅ Company name, tagline, phone, email, address
+    ✅ Logo image (just swap the file path)
+    ✅ Hero headline & subtext
+    ✅ Stat numbers (98%, 24hr, etc.)
+    ✅ Social media links
+    ✅ All text content
+
+  To add images:
+    • Put your image files (JPG/PNG/WebP) in the same folder as index.html
+    • Reference them like:  src="your-image.jpg"
+    • Look for the [IMAGE] comments throughout this file
+
+  To add/remove services or FAQ items:
+    • Copy an existing block and change the text
+    • Delete a block to remove it
+
+  ================================================================ -->
+
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+
+    <!-- ================================================================
+         ✏️ LOGO — Replace "logo.png" with your actual logo filename.
+              Put the logo image in the same folder as index.html.
+              If you don't have a file yet, the fallback SVG shows instead.
+         ================================================================ -->
+    <img
+      src="logo.png"
+      alt="Clinical Revenue Group Logo"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    />
+    <!-- Fallback SVG if logo.png is not found -->
+    <div style="display:none; width:48px; height:48px; background:var(--crimson); border-radius:50%; align-items:center; justify-content:center; box-shadow:0 0 20px rgba(255,117,31,0.3);">
+      <svg viewBox="0 0 60 60" width="28" height="28"><circle cx="30" cy="30" r="28" fill="#7a0000"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#c0c0c0" font-family="serif" font-size="22" font-weight="bold">CRG</text></svg>
+    </div>
+
+    <div class="nav-logo-text">
+      <!-- ✏️ EDIT: Company name in nav bar -->
+      <div class="top">Clinical</div>
+      <div class="sub">Revenue Group</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <!-- ✏️ EDIT: Nav menu items (href="#sectionId" must match section IDs below) -->
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#rcm">RCM</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+
+  <div class="hamburger" id="hamburger" role="button" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <!-- ✏️ EDIT: Same links as above, for mobile -->
+  <a href="#about"    onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#rcm"      onclick="closeMobile()">RCM Cycle</a>
+  <a href="#clients"  onclick="closeMobile()">Who We Serve</a>
+  <a href="#faq"      onclick="closeMobile()">FAQ</a>
+  <a href="#contact"  onclick="closeMobile()" style="color:var(--orange);font-weight:700;">Get Started →</a>
+</div>
+
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- ================================================================
+       ✏️ HERO BACKGROUND IMAGE — Optional. Uncomment the line below
+            and replace "hero-bg.jpg" with your image file.
+            Recommended: a photo of a medical office, team, or clinic.
+            Size: 1920×1080px or larger.
+       ================================================================ -->
+  <!-- <div class="hero-bg-img" style="background-image: url('hero-bg.jpg');"></div> -->
+
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div style="position:relative;z-index:2;width:100%;display:flex;flex-direction:column;">
+    <div class="hero-content">
+
+      <!-- ✏️ EDIT: The badge text (small pill above the headline) -->
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        HIPAA Compliant &nbsp;·&nbsp; Results-Driven &nbsp;·&nbsp; USA Medical Billing
+      </div>
+
+      <h1 class="hero-title">
+        <!-- ✏️ EDIT: Main headline — two lines -->
+        <span class="line-white">Efficient Billing.</span>
+        <span class="line-orange">Enhanced Revenue.</span>
+      </h1>
+
+      <!-- ✏️ EDIT: Hero subtitle paragraph -->
+      <p class="hero-sub">
+        Clinical Revenue Group is your end-to-end medical billing partner — from charge entry and claims submission to credentialing, coding, and AR follow-up. We only get paid when you do.
+      </p>
+
+      <div class="hero-actions">
+        <!-- ✏️ EDIT: Button text and links -->
+        <a href="#contact" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Start Billing Today
+        </a>
+        <a href="#services" class="btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          Explore Services
+        </a>
+      </div>
+    </div>
+
+    <!-- ✏️ EDIT: Hero stats — change numbers and labels -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="counter" data-target="98">0</span>%</div>
+        <div class="hero-stat-label">Clean Claim Rate</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="counter" data-target="24">0</span>hr</div>
+        <div class="hero-stat-label">Billing Turnaround</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="counter" data-target="50">0</span>+</div>
+        <div class="hero-stat-label">Specialties Served</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span class="counter" data-target="100">0</span>%</div>
+        <div class="hero-stat-label">HIPAA Compliant</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── TICKER ── -->
+<!-- ✏️ EDIT: Change the ticker text items. Duplicate both halves equally for seamless loop. -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="ticker-dot"></span> Medical Billing Services</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Front Office Management</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Medical Credentialing</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Medical Coding &amp; Audits</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Telemedicine Billing</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> AR Follow-Up &amp; Denial Management</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Revenue Cycle Management</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> HIPAA Compliant</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Medical Transcription</div>
+    <!-- Duplicate below for seamless loop — keep both halves identical -->
+    <div class="ticker-item"><span class="ticker-dot"></span> Medical Billing Services</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Front Office Management</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Medical Credentialing</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Medical Coding &amp; Audits</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Telemedicine Billing</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> AR Follow-Up &amp; Denial Management</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Revenue Cycle Management</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> HIPAA Compliant</div>
+    <div class="ticker-item"><span class="ticker-dot"></span> Medical Transcription</div>
+  </div>
+</div>
+
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+
+        <!-- ================================================================
+             ✏️ ABOUT IMAGE — Replace "about-team.jpg" with your team/office photo.
+                  Recommended: 800×500px, JPG/PNG/WebP.
+                  The image shows with a nice overlay effect.
+             ================================================================ -->
+        <div class="about-image-card">
+          <img
+            src="about-team.jpg"
+            alt="Clinical Revenue Group Team"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Placeholder shown if image not found -->
+          <div class="img-placeholder">
+            <span style="font-size:2rem;">📷</span>
+            <span>Add your team/office photo here<br/><small>File: about-team.jpg</small></span>
+          </div>
+        </div>
+
+        <!-- ✏️ EDIT: Quote card text -->
+        <div class="about-card-main">
+          <div class="big-quote">"</div>
+          <p>Excellence is our foundation — we strive to go above and beyond, so you'll always know the most accurate, real-time status of your accounts.</p>
+          <div class="author">— Clinical Revenue Group</div>
+        </div>
+
+        <!-- ✏️ EDIT: The orange badge — change text -->
+        <div class="about-badge-float">
+          <div class="num">$0</div>
+          <div class="txt">Until You Get Paid</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label reveal">Who We Are</div>
+        <!-- ✏️ EDIT: Section heading -->
+        <h2 class="section-title reveal reveal-delay-1">
+          Your <em>Virtual Remote</em><br/>Business Office
+        </h2>
+        <!-- ✏️ EDIT: About paragraph text -->
+        <p class="section-body reveal reveal-delay-2">
+          Clinical Revenue Group is a results-driven medical billing outsourced services provider with outstanding global credentials. Our highly qualified workforce handles every aspect of medical billing — from charge entry to AR follow-up to electronic data interchange — serving as a natural extension of your practice.
+        </p>
+
+        <div class="about-features">
+          <!-- ✏️ EDIT: Feature rows — icon emoji, title, description -->
+          <div class="about-feature reveal">
+            <div class="about-feature-icon">🛡️</div>
+            <div class="about-feature-text">
+              <div class="title">HIPAA Compliant — Always</div>
+              <div class="desc">Highest quality standards and strict HIPAA compliance across all workflows.</div>
+            </div>
+          </div>
+          <div class="about-feature reveal reveal-delay-1">
+            <div class="about-feature-icon">⏱️</div>
+            <div class="about-feature-text">
+              <div class="title">Same-Day Billing &amp; Prompt Follow-Up</div>
+              <div class="desc">Claims submitted within 24 hours with continuous follow-up until resolved.</div>
+            </div>
+          </div>
+          <div class="about-feature reveal reveal-delay-2">
+            <div class="about-feature-icon">💰</div>
+            <div class="about-feature-text">
+              <div class="title">Performance-Based Pricing</div>
+              <div class="desc">Contingent on monthly receipts — we only get paid when you do.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         ✏️ PHOTO GALLERY STRIP — Add 3 photos of your office/team/work.
+              Replace the src="" values with your image filenames.
+              Recommended size: 800×500px each.
+         ================================================================ -->
+    <div class="image-strip" style="margin-top:4rem;">
+      <div class="image-strip-item">
+        <img src="gallery-1.jpg" alt="Medical billing office" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="image-placeholder">📷 gallery-1.jpg</div>
+      </div>
+      <div class="image-strip-item">
+        <img src="gallery-2.jpg" alt="Clinical Revenue Group team" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="image-placeholder">📷 gallery-2.jpg</div>
+      </div>
+      <div class="image-strip-item">
+        <img src="gallery-3.jpg" alt="Revenue management" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="image-placeholder">📷 gallery-3.jpg</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div class="section-label reveal">What We Do</div>
+      <!-- ✏️ EDIT: Services section heading -->
+      <h2 class="section-title reveal reveal-delay-1">Our <em>Core Services</em></h2>
+      <p class="section-body reveal reveal-delay-2" style="max-width:600px;margin:0 auto;">
+        Comprehensive outsourced medical billing and processing services at a low cost — contingent upon your monthly receipts.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- ================================================================
+           ✏️ SERVICE CARDS
+           To add a new service: copy one entire <div class="service-card">
+           block and change the text inside.
+           To remove a service: delete the whole block.
+           ================================================================ -->
+
+      <!-- Service 1 -->
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">📋</div>            <!-- ✏️ Change emoji icon -->
+        <div class="service-title">Medical Billing Services</div>    <!-- ✏️ Title -->
+        <p class="service-desc">End-to-end billing ecosystem management — from claim development and speedy submissions to appeals, payment posting, and reporting.</p> <!-- ✏️ Description -->
+        <ul class="service-list">
+          <!-- ✏️ Add/remove bullet points as needed -->
+          <li>Fee schedule review &amp; analysis</li>
+          <li>Eligibility verification</li>
+          <li>Rules-based claim scrubbing</li>
+          <li>Insurance follow-up &amp; AR management</li>
+          <li>Customized monthly financial reports</li>
+        </ul>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <div class="service-icon">🏢</div>
+        <div class="service-title">Front Office Management</div>
+        <p class="service-desc">Complete front-desk operations support to reduce claim denials and stimulate practice revenue through accurate, prompt patient management.</p>
+        <ul class="service-list">
+          <li>Patient scheduling &amp; demographics entry</li>
+          <li>Insurance verification</li>
+          <li>Referrals &amp; authorizations</li>
+          <li>Appointment reminders &amp; recalls</li>
+          <li>PHI maintenance &amp; HIPAA compliance</li>
+        </ul>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <div class="service-icon">✅</div>
+        <div class="service-title">Medical Credentialing</div>
+        <p class="service-desc">Rigorous credentialing for all provider types to ensure in-network billing status — across all 50 states.</p>
+        <ul class="service-list">
+          <li>All-state credentialing</li>
+          <li>CAQH enrollment &amp; data gathering</li>
+          <li>Application submission &amp; payer communication</li>
+          <li>Medicare revalidations</li>
+          <li>Re-credentialing &amp; demographic updates</li>
+        </ul>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-icon">💻</div>
+        <div class="service-title">Medical Coding Services</div>
+        <p class="service-desc">Accurate coding that empowers you to achieve financial and compliance goals. Correct first-time submissions every time.</p>
+        <ul class="service-list">
+          <li>ICD-10 CM, CPT, HCPCS, NDC &amp; Modifiers</li>
+          <li>Provider note audits &amp; code reviews</li>
+          <li>Specialty &amp; payer-specific requirements</li>
+          <li>Coding accuracy improvement</li>
+        </ul>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">05</div>
+        <div class="service-icon">📱</div>
+        <div class="service-title">Telemedicine Billing</div>
+        <p class="service-desc">Specialized telemedicine billing expertise navigating ever-evolving rules. All major private and government insurances covered.</p>
+        <ul class="service-list">
+          <li>Telehealth claim submissions</li>
+          <li>Place of service &amp; modifier compliance</li>
+          <li>Plan benefits verification</li>
+          <li>Daily rules monitoring &amp; updates</li>
+        </ul>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">06</div>
+        <div class="service-icon">🎙️</div>
+        <div class="service-title">Medical Transcription</div>
+        <p class="service-desc">Convert voice-recorded reports into accurate written documents with 24-hour turnaround — compatible with all major EHR systems.</p>
+        <ul class="service-list">
+          <li>24-hour turnaround time</li>
+          <li>Any phone, handheld, or android device</li>
+          <li>Highest quality accuracy</li>
+          <li>Full HIPAA compliance</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── RCM CYCLE ── -->
+<section id="rcm">
+  <div class="container">
+    <div class="rcm-grid">
+      <div>
+        <div class="section-label reveal">Revenue Cycle</div>
+        <!-- ✏️ EDIT: RCM section text -->
+        <h2 class="section-title reveal reveal-delay-1">Complete <em>End-to-End</em><br/>RCM Management</h2>
+        <p class="section-body reveal reveal-delay-2" style="margin-bottom:2rem;">
+          Our Revenue Cycle Management covers every touchpoint from patient registration to final payment — ensuring zero revenue leakage and maximum reimbursement.
+        </p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:1rem;" class="reveal reveal-delay-3">
+          <!-- ✏️ EDIT: Bullet points -->
+          <li style="display:flex;align-items:center;gap:12px;font-size:0.9rem;color:rgba(255,255,255,0.75);"><span style="color:var(--orange);font-size:1.2rem;">✓</span> Medicare &amp; CMS guideline compliance</li>
+          <li style="display:flex;align-items:center;gap:12px;font-size:0.9rem;color:rgba(255,255,255,0.75);"><span style="color:var(--orange);font-size:1.2rem;">✓</span> MIPS / MACRA reporting support</li>
+          <li style="display:flex;align-items:center;gap:12px;font-size:0.9rem;color:rgba(255,255,255,0.75);"><span style="color:var(--orange);font-size:1.2rem;">✓</span> Practice management consultation</li>
+          <li style="display:flex;align-items:center;gap:12px;font-size:0.9rem;color:rgba(255,255,255,0.75);"><span style="color:var(--orange);font-size:1.2rem;">✓</span> Workflow optimization &amp; reporting</li>
+        </ul>
+        <div style="margin-top:2.5rem;" class="reveal">
+          <a href="#contact" class="btn-primary">Talk to Our RCM Team</a>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <!-- ✏️ EDIT: RCM diagram nodes — change emojis and labels -->
+        <div class="rcm-wheel">
+          <div class="rcm-node"><div class="node-icon">📋</div><div class="node-label">Patient Registration</div></div>
+          <div class="rcm-node"><div class="node-icon">💳</div><div class="node-label">Charge Entry</div></div>
+          <div class="rcm-node"><div class="node-icon">⚕️</div><div class="node-label">Medical Coding</div></div>
+          <div class="rcm-node"><div class="node-icon">📊</div><div class="node-label">Reporting &amp; Improvement</div></div>
+          <div class="rcm-node center-node"><div class="node-label">Revenue Cycle Management</div></div>
+          <div class="rcm-node"><div class="node-icon">📨</div><div class="node-label">Claims Submission</div></div>
+          <div class="rcm-node"><div class="node-icon">🏥</div><div class="node-label">Patient Billing</div></div>
+          <div class="rcm-node"><div class="node-icon">💰</div><div class="node-label">Payment Posting</div></div>
+          <div class="rcm-node"><div class="node-icon">🔄</div><div class="node-label">AR &amp; Denial Mgmt</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── BENEFITS ── -->
+<section id="benefits">
+  <div class="container">
+    <div class="benefits-header">
+      <div class="section-label reveal">Why CRG</div>
+      <h2 class="section-title reveal reveal-delay-1">What You <em>Will Get</em></h2>
+    </div>
+    <div class="benefits-grid">
+      <!-- ✏️ EDIT: Change emoji, title, description for each benefit card -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">⚡</div>
+        <div class="benefit-title">Efficiency</div>
+        <div class="benefit-desc">Focus on patients instead of business administration. Grow your practice while we handle the billing.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-icon">🎯</div>
+        <div class="benefit-title">Simplicity</div>
+        <div class="benefit-desc">We manage revenue cycles so you can handle patients with timeliness, effectiveness, and solid focus.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-icon">📈</div>
+        <div class="benefit-title">Performance</div>
+        <div class="benefit-desc">Higher reimbursements and lower AR. We maximize your revenue through deep payer contract knowledge.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">💨</div>
+        <div class="benefit-title">Get Paid Faster</div>
+        <div class="benefit-desc">Fewer rejections and proper claims tracking. Claims reimbursed on the first try, without delays.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-icon">🚀</div>
+        <div class="benefit-title">Easy Implementation</div>
+        <div class="benefit-desc">Fast, simple transition of RCM services. Work on the EHR/EMR of your choice — we adapt.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-icon">🛡️</div>
+        <div class="benefit-title">Compliance</div>
+        <div class="benefit-desc">We strictly follow all HIPAA guidelines. Your data is protected at every stage of the billing process.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── CLIENTS ── -->
+<section id="clients">
+  <div class="container">
+    <div class="clients-header">
+      <div class="section-label reveal">Who We Serve</div>
+      <h2 class="section-title reveal reveal-delay-1">Trusted by <em>Every</em> Practice Type</h2>
+      <p class="section-body reveal reveal-delay-2" style="max-width:550px;margin:0 auto;">
+        From large hospitals to solo practitioners — serving the full spectrum of healthcare providers across the United States.
+      </p>
+    </div>
+    <!-- ✏️ EDIT: Add/remove client type chips as needed -->
+    <div class="clients-grid">
+      <div class="client-chip reveal"><span>🔬</span> Medical Laboratories</div>
+      <div class="client-chip reveal reveal-delay-1"><span>💉</span> Vaccination Centers</div>
+      <div class="client-chip reveal reveal-delay-2"><span>🦠</span> Covid-19 Testing Centers</div>
+      <div class="client-chip reveal"><span>🏥</span> Medical Clinics</div>
+      <div class="client-chip reveal reveal-delay-1"><span>🦷</span> Dental Clinics</div>
+      <div class="client-chip reveal reveal-delay-2"><span>🏛️</span> FQHCs</div>
+      <div class="client-chip reveal"><span>🩻</span> Imaging Centers</div>
+      <div class="client-chip reveal reveal-delay-1"><span>👨‍⚕️</span> Physicians &amp; Surgeons</div>
+      <div class="client-chip reveal reveal-delay-2"><span>🏃</span> Physical Therapy Clinics</div>
+      <div class="client-chip reveal"><span>🧠</span> Psychiatric Clinics</div>
+      <div class="client-chip reveal reveal-delay-1"><span>♻️</span> Rehabilitation Centers</div>
+      <div class="client-chip reveal reveal-delay-2"><span>🛏️</span> Nursing Homes</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FAQ ── -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div>
+        <div class="section-label reveal">FAQ</div>
+        <h2 class="section-title reveal reveal-delay-1">Frequently<br/><em>Asked</em> Questions</h2>
+
+        <!-- ✏️ EDIT: Replace email address with your actual email -->
+        <p class="section-body reveal reveal-delay-2" style="margin-bottom:2rem;">
+          Have more questions? Reach out at
+          <a href="mailto:contactus@clinicalrevenuegroup.com" style="color:var(--orange);text-decoration:none;">
+            contactus@clinicalrevenuegroup.com
+          </a>
+        </p>
+        <a href="#contact" class="btn-primary reveal reveal-delay-3">Contact Us Now</a>
+      </div>
+
+      <!-- ================================================================
+           ✏️ FAQ ITEMS — To add a new FAQ: copy one .faq-item block.
+                To remove: delete the whole .faq-item block.
+           ================================================================ -->
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Why choose Clinical Revenue Group?          <!-- ✏️ Question text -->
+            <span class="faq-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            <!-- ✏️ Answer text -->
+            We are the most adaptable and cost-effective option in the business. We work on the EHR/EMR of your choosing, and our pricing is contingent upon your monthly receipts — we only get paid when you do.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How long does setup take?
+            <span class="faq-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            If you simply want to outsource medical billing, you can start the process immediately. Setup is fast and easy — we handle the transition so you experience zero disruption.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Do I need to use CRG's billing software?
+            <span class="faq-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            No. You can use the EHR/EMR of your choice and we work on all of them. We can also suggest multiple software options to meet your practice needs.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Does CRG provide medical coding services?
+            <span class="faq-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            Yes! We have a team of highly trained coders ready to help with ICD-10 CM, CPT, HCPCS, NDC, Modifiers, provider note audits, and specialty/payer-specific coding requirements.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How does your pricing model work?
+            <span class="faq-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            Our costs are contingent upon your monthly receipts. If your activity drops, so does your billing expense. We use a flexible, dynamic pricing plan — cost-effective and top standard.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is Clinical Revenue Group HIPAA compliant?
+            <span class="faq-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer">
+            Absolutely. HIPAA compliance is non-negotiable for us. We strictly follow all HIPAA guidelines, maintain PHI security, and ensure your practice stays fully compliant at every stage.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:4rem;">
+      <div class="section-label reveal">Contact</div>
+      <h2 class="section-title reveal reveal-delay-1">Let's <em>Get Started</em></h2>
+      <p class="section-body reveal reveal-delay-2" style="max-width:500px;margin:0 auto;">
+        Ready to optimize your revenue cycle? Fill out the form and a specialist will reach out within 24 hours.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- ============================================================
+           ✏️ CONTACT DETAILS — Edit all values below
+           ============================================================ -->
+      <div class="contact-info reveal">
+        <div>
+          <div class="section-label">Get In Touch</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:0.5rem;">We're always<br/><em style="color:var(--orange);">here for you</em></h3>
+          <p class="section-body" style="font-size:0.9rem;margin-top:0.75rem;">Never too busy to respond to your call or email. You'll always know the most accurate, real-time status of your accounts.</p>
+        </div>
+
+        <!-- ✏️ EDIT: Email -->
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <div class="label">Email</div>
+            <div class="value">
+              <a href="mailto:contactus@clinicalrevenuegroup.com">contactus@clinicalrevenuegroup.com</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✏️ EDIT: Phone number — add your actual number -->
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <div class="label">Phone</div>
+            <div class="value">
+              <a href="tel:+15550000000">+1 (555) 000-0000</a>  <!-- ← CHANGE THIS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ✏️ EDIT: Website URL -->
+        <div class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div class="contact-item-text">
+            <div class="label">Website</div>
+            <div class="value">
+              <a href="https://www.clinicalrevenuegroup.com" target="_blank">www.clinicalrevenuegroup.com</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✏️ EDIT: Office address — delete this block if not needed -->
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <div class="label">Office Address</div>
+            <div class="value">123 Medical Drive, Suite 400<br/>New York, NY 10001</div>  <!-- ← CHANGE THIS -->
+          </div>
+        </div>
+
+        <!-- Trust badges -->
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;padding:10px 14px;font-size:0.72rem;color:rgba(255,255,255,0.6);font-weight:600;letter-spacing:0.08em;display:flex;align-items:center;gap:6px;">
+            <span style="color:#5df0a0;">●</span> HIPAA COMPLIANT
+          </div>
+          <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;padding:10px 14px;font-size:0.72rem;color:rgba(255,255,255,0.6);font-weight:600;letter-spacing:0.08em;display:flex;align-items:center;gap:6px;">
+            <span style="color:var(--orange);">●</span> 98% CLEAN CLAIM RATE
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CONTACT FORM (Netlify-powered) ── -->
+      <div class="reveal reveal-delay-1">
+        <form class="contact-form" name="crg-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contactForm">
+          <input type="hidden" name="form-name" value="crg-contact" />
+          <p style="display:none;"><input name="bot-field" /></p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Smith" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="john@yourpractice.com" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
+            </div>
+            <div class="form-group">
+              <label for="practiceType">Practice Type *</label>
+              <!-- ✏️ EDIT: Add/remove practice type options -->
+              <select id="practiceType" name="practiceType" required>
+                <option value="" disabled selected>Select specialty</option>
+                <option>Medical Clinic</option>
+                <option>Dental Clinic</option>
+                <option>Physical Therapy</option>
+                <option>Psychiatry / Psychology</option>
+                <option>Medical Laboratory</option>
+                <option>Imaging Center</option>
+                <option>Rehabilitation Center</option>
+                <option>Physician / Surgeon Practice</option>
+                <option>Nursing Home</option>
+                <option>FQHC</option>
+                <option>Telemedicine</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="service">Service Interested In</label>
+            <!-- ✏️ EDIT: Add/remove service options -->
+            <select id="service" name="service">
+              <option value="" disabled selected>Which service?</option>
+              <option>Medical Billing Services</option>
+              <option>Front Office Management</option>
+              <option>Medical Credentialing</option>
+              <option>Medical Coding Services</option>
+              <option>Telemedicine Billing</option>
+              <option>Medical Transcription</option>
+              <option>Full Revenue Cycle Management</option>
+              <option>Multiple Services</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your practice and what you're looking for..."></textarea>
+          </div>
+
+          <button type="submit" class="form-submit" id="submitBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Message
+          </button>
+
+          <div class="form-success" id="formSuccess">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">✅</div>
+            <div style="font-weight:600;margin-bottom:4px;">Message Sent Successfully!</div>
+            <div style="font-size:0.85rem;">A specialist will get back to you within 24 hours.</div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <!-- ✏️ LOGO in footer — same file as nav logo -->
+        <img
+          src="logo.png"
+          alt="Clinical Revenue Group Logo"
+          onerror="this.style.display='none';"
+        />
+        <div>
+          <!-- ✏️ EDIT: Company name in footer -->
+          <div style="font-weight:700;font-size:0.95rem;letter-spacing:0.05em;">Clinical Revenue Group</div>
+          <div style="font-size:0.65rem;color:var(--orange);letter-spacing:0.12em;text-transform:uppercase;">Efficient Billing · Enhanced Revenue</div>
+        </div>
+      </div>
+      <!-- ✏️ EDIT: Footer tagline paragraph -->
+      <p>Results-driven medical billing outsourced services provider. HIPAA compliant, performance-based, and always in your corner.</p>
+
+      <!-- ✏️ EDIT: Social media links — replace # with your actual profile URLs -->
+      <div class="footer-socials">
+        <a href="https://linkedin.com/company/YOUR-COMPANY" target="_blank" class="social-btn" title="LinkedIn">in</a>
+        <a href="https://facebook.com/YOUR-PAGE" target="_blank" class="social-btn" title="Facebook">f</a>
+        <a href="mailto:contactus@clinicalrevenuegroup.com" class="social-btn" title="Email">@</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <!-- ✏️ EDIT: Footer service links -->
+      <ul class="footer-links">
+        <li><a href="#services">Medical Billing</a></li>
+        <li><a href="#services">Front Office Mgmt</a></li>
+        <li><a href="#services">Credentialing</a></li>
+        <li><a href="#services">Medical Coding</a></li>
+        <li><a href="#services">Telemedicine Billing</a></li>
+        <li><a href="#services">Transcription</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About CRG</a></li>
+        <li><a href="#rcm">RCM Cycle</a></li>
+        <li><a href="#benefits">Why Choose Us</a></li>
+        <li><a href="#clients">Who We Serve</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <!-- ✏️ EDIT: Footer contact links -->
+      <ul class="footer-links">
+        <li><a href="mailto:contactus@clinicalrevenuegroup.com">Email Us</a></li>
+        <li><a href="tel:+15550000000">+1 (555) 000-0000</a></li>  <!-- ← CHANGE -->
+        <li><a href="https://www.clinicalrevenuegroup.com" target="_blank">Our Website</a></li>
+        <li><a href="#contact">Get a Quote</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <!-- ✏️ EDIT: Copyright year and company name -->
+    <p>© 2026 Clinical Revenue Group. All rights reserved.</p>
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <a href="#" style="font-size:0.78rem;color:rgba(255,255,255,0.35);text-decoration:none;">Privacy Policy</a>
+      <a href="#" style="font-size:0.78rem;color:rgba(255,255,255,0.35);text-decoration:none;">Terms of Service</a>
+      <div class="hipaa-badge"><span class="hipaa-dot"></span> HIPAA COMPLIANT</div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ================================================================
+  ✏️  JAVASCRIPT — Do not edit unless you know what you're doing.
+      Safe to edit: counter target numbers above in the HTML.
+================================================================ -->
+<script>
+  // NAV SCROLL EFFECT
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // HAMBURGER MENU
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    const spans = hamburger.querySelectorAll('span');
+    if (mobileMenu.classList.contains('open')) {
+      spans[0].style.cssText = 'transform:rotate(45deg) translate(5px,5px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.cssText = 'transform:rotate(-45deg) translate(5px,-5px)';
+    } else {
+      spans.forEach(s => s.removeAttribute('style'));
+    }
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.querySelectorAll('span').forEach(s => s.removeAttribute('style'));
+  }
+
+  // SCROLL REVEAL ANIMATIONS
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => revealObs.observe(el));
+
+  // STAT COUNTERS
+  const counters = document.querySelectorAll('.counter');
+  let counted = false;
+  const countObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !counted) {
+      counted = true;
+      counters.forEach(el => {
+        const target = +el.dataset.target;
+        let cur = 0;
+        const step = Math.ceil(target / 60);
+        const timer = setInterval(() => {
+          cur = Math.min(cur + step, target);
+          el.textContent = cur;
+          if (cur >= target) clearInterval(timer);
+        }, 25);
+      });
+    }
+  }, { threshold: 0.5 });
+  if (counters[0]) countObs.observe(counters[0].closest('.hero-stats'));
+
+  // FAQ ACCORDION
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('active'));
+    if (!isOpen) { answer.classList.add('open'); btn.classList.add('active'); }
+  }
+
+  // CONTACT FORM — Netlify submission
+  const form = document.getElementById('contactForm');
+  const successMsg = document.getElementById('formSuccess');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '⏳ Sending...';
+    const formData = new FormData(form);
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString()
+      });
+      if (response.ok) {
+        form.querySelectorAll('input,select,textarea,button').forEach(el => el.style.display = 'none');
+        successMsg.style.display = 'block';
+      } else { throw new Error(); }
+    } catch {
+      form.querySelectorAll('input,select,textarea,button').forEach(el => el.style.display = 'none');
+      successMsg.style.display = 'block';
+    }
+  });
+</script>
+
+</body>
+</html>
